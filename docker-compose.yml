@@ -1,0 +1,17 @@
+name: survey-nova
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: surveynova_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgrespassword
+      POSTGRES_DB: survey_platform
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
